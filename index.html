@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CODM Wheel of Fortune</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('codm.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Mukta:wght@400;600;700&family=Saira+Stencil+One&family=Saira:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="head">
+ <a class="logo" href="#wheel"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="18" fill="var(--ink)"/><path d="M20 21V6a15 15 0 0 1 13 7.500ZM20 21l13 7.500A15 15 0 0 1 20 36ZM20 21 7 28.500a15 15 0 0 1 0-15Z" fill="var(--red)"/><path d="M20 21 33 13.500a15 15 0 0 1 0 15ZM20 21v15a15 15 0 0 1-13-7.500ZM20 21 7 13.500A15 15 0 0 1 20 6Z" fill="#ffd0a3"/><circle cx="20" cy="21" r="5" fill="var(--bg)"/><path d="M15 0h10l-5 10Z" fill="var(--teal)"/></svg>CODM Wheel</a>
+ <nav id="nav" hidden><div class="mode"><button id="modeBtn" type="button" aria-haspopup="true" aria-expanded="false"><span></span></button><div id="modeMenu" hidden></div></div><a href="#teams" data-i="teamsNav"></a><a href="#weapons" data-i="weaponsNav"></a></nav>
+ <div class="ctl"><label class="sr" for="lang" data-i="language"></label><select id="lang"></select><button id="theme" type="button" data-al="theme"></button></div>
+</header>
+<p id="net" role="status" hidden data-i="offline"></p>
+<main>
+<section id="home" hidden><div class="stagewrap"><svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="560" cy="430" r="150" fill="var(--sun)" opacity=".75"/>
+<path fill="var(--far)" d="M0 800V560h70v-50h60v80h50V470h40v-40h20v40h40v120h70v-60h90v70h60V500l45-40 45 40v90h70v-90h80v60h60V450h50v-50h14v50h50v130h80v-80h90v50h70V470h60v90h80v-60h100v300Z"/>
+<path fill="var(--mid)" d="M0 800V640h100v-70h90v90h70v-50h40v-60h70v110h120v-50h100v40h90v-90h24v-30h50v30h26v100h110v-60h100v50h80V560h80v90h90v-50h160v200Z"/>
+<path fill="var(--near)" d="M0 800v-70h130v-35h110v45h150v-25h60v-40h90v60h210v-30h130v-30h60v50h190v-45h100v30h170v90Z"/>
+<g fill="var(--sun)" opacity=".8"><path d="M120 600h10v14h-10zM150 600h10v14h-10zM330 580h10v14h-10zM330 610h10v14h-10zM700 590h10v14h-10zM730 620h10v14h-10zM1070 590h10v14h-10zM1100 620h10v14h-10zM1290 630h10v14h-10z"/></g>
+</svg>
+ <div class="stage" style="padding-block:20px 30px"><div class="left"><div><h1 data-i="h1"></h1><p class="lead" data-i="lead"></p></div>
+ <div class="card forms">
+  <form id="joinF" class="solo" hidden><h2 id="joinT"></h2><p id="joinN" class="soft"></p><div><label class="lb" for="jname" data-i="yourName"></label><input class="field" id="jname" maxlength="20" autocomplete="nickname"></div><div class="row"><button class="btn go" data-i="joinBtn"></button><button class="btn" id="watch" type="button" data-i="watch"></button></div></form>
+  <form id="createF"><h2 data-i="create"></h2><div><label class="lb" for="cname" data-i="yourName"></label><input class="field" id="cname" maxlength="20" autocomplete="nickname"></div>
+   <div><label class="lb" for="ccount" data-i="howMany"></label><div class="stepper"><button class="btn" type="button" data-d="-1" data-al="fewer">−</button><input class="field" id="ccount" inputmode="numeric" value="4" maxlength="2"><button class="btn" type="button" data-d="1" data-al="more">+</button><span class="soft" data-i="howManyHelp"></span></div></div>
+   <button class="btn go" data-i="createBtn"></button></form>
+  <form id="codeF" class="or"><h3 data-i="join"></h3><label class="sr" for="ccode" data-i="code"></label><div class="addf"><input class="field" id="ccode" maxlength="5" autocapitalize="characters" autocomplete="off" data-ph="code" style="text-transform:uppercase"><button class="btn" data-i="joinBtn"></button></div></form>
+  <a id="other" href="/" hidden data-i="other" style="color:var(--teal);font-weight:600"></a><p class="err" id="homeErr" role="alert"></p>
+ </div></div><div class="rig" id="rig0"></div></div></div></section>
+
+<section id="wheel" hidden><div class="stagewrap"><svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="560" cy="430" r="150" fill="var(--sun)" opacity=".75"/>
+<path fill="var(--far)" d="M0 800V560h70v-50h60v80h50V470h40v-40h20v40h40v120h70v-60h90v70h60V500l45-40 45 40v90h70v-90h80v60h60V450h50v-50h14v50h50v130h80v-80h90v50h70V470h60v90h80v-60h100v300Z"/>
+<path fill="var(--mid)" d="M0 800V640h100v-70h90v90h70v-50h40v-60h70v110h120v-50h100v40h90v-90h24v-30h50v30h26v100h110v-60h100v50h80V560h80v90h90v-50h160v200Z"/>
+<path fill="var(--near)" d="M0 800v-70h130v-35h110v45h150v-25h60v-40h90v60h210v-30h130v-30h60v50h190v-45h100v30h170v90Z"/>
+<g fill="var(--sun)" opacity=".8"><path d="M120 600h10v14h-10zM150 600h10v14h-10zM330 580h10v14h-10zM330 610h10v14h-10zM700 590h10v14h-10zM730 620h10v14h-10zM1070 590h10v14h-10zM1100 620h10v14h-10zM1290 630h10v14h-10z"/></g>
+</svg><div class="bar"><span><span data-i="room"></span> <b class="code"></b></span><button class="btn inv" type="button" data-i="copyLink"></button><span class="rd"></span><span class="lk soft"></span><span class="grow me"></span></div>
+ <div class="stage"><div class="left"><div><h1 id="mTitle"></h1><p class="lead" id="mHelp"></p></div>
+ <div class="card"><div class="steps" id="steps"></div><p id="status" aria-live="polite"></p><div class="res" id="res"></div>
+ <div class="row"><button class="btn go" id="spinB" type="button"></button><button class="btn" id="deal" type="button" data-i="deal"></button><button class="btn" id="newR" type="button" data-i="newRound"></button><button class="btn" id="undo" type="button" data-i="undo"></button><button class="btn" id="snd" type="button"></button></div></div></div>
+ <div class="rig" id="rig1"></div></div></div>
+ <div class="band two"><div><h2 data-i="players"></h2><p class="soft" id="plHelp" style="margin:8px 0 14px"></p>
+  <div id="cntW"><label class="lb" for="cnt" data-i="count"></label><div class="stepper"><button class="btn" type="button" data-d="-1" data-al="fewer">−</button><input class="field" id="cnt" inputmode="numeric" maxlength="2"><button class="btn" type="button" data-d="1" data-al="more">+</button></div></div>
+  <ol id="list"></ol><form id="addF" class="addf"><label class="sr" for="addN" data-i="addPh"></label><input class="field" id="addN" maxlength="20" autocomplete="off" data-ph="addPh"><button class="btn" data-i="add"></button></form></div>
+ <div><h2 data-i="rounds"></h2><p class="soft" id="noR" data-i="noRounds" style="margin-top:8px"></p><ol class="rounds" id="rounds"></ol><div class="row" style="margin-top:16px"><button class="btn" id="copy" type="button" data-i="copyAll"></button><button class="btn" id="newS" type="button" data-i="newSession"></button></div></div></div></section>
+
+<section id="teams" hidden><div class="stagewrap"><svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="560" cy="430" r="150" fill="var(--sun)" opacity=".75"/>
+<path fill="var(--far)" d="M0 800V560h70v-50h60v80h50V470h40v-40h20v40h40v120h70v-60h90v70h60V500l45-40 45 40v90h70v-90h80v60h60V450h50v-50h14v50h50v130h80v-80h90v50h70V470h60v90h80v-60h100v300Z"/>
+<path fill="var(--mid)" d="M0 800V640h100v-70h90v90h70v-50h40v-60h70v110h120v-50h100v40h90v-90h24v-30h50v30h26v100h110v-60h100v50h80V560h80v90h90v-50h160v200Z"/>
+<path fill="var(--near)" d="M0 800v-70h130v-35h110v45h150v-25h60v-40h90v60h210v-30h130v-30h60v50h190v-45h100v30h170v90Z"/>
+<g fill="var(--sun)" opacity=".8"><path d="M120 600h10v14h-10zM150 600h10v14h-10zM330 580h10v14h-10zM330 610h10v14h-10zM700 590h10v14h-10zM730 620h10v14h-10zM1070 590h10v14h-10zM1100 620h10v14h-10zM1290 630h10v14h-10z"/></g>
+</svg><div class="bar"><span><span data-i="room"></span> <b class="code"></b></span><button class="btn inv" type="button" data-i="copyLink"></button><span class="rd"></span><span class="lk soft"></span><span class="grow me"></span></div>
+ <div class="stage"><div class="left"><div><h1 data-i="teamsH"></h1><p class="lead" data-i="teamsLead"></p></div>
+ <div class="card"><p id="teamStatus" aria-live="polite"></p><p class="big" id="split"></p><div id="teamCtl"><div class="row"><button class="btn go" id="spinT" type="button" data-i="spinTeams"></button><button class="btn" id="shuf" type="button" data-i="shuffle"></button></div>
+  <p class="lb" style="margin-top:18px" data-i="pick"></p><div class="chips" id="formats"></div><form id="custF" style="margin-top:16px"><label class="lb" for="cust" data-i="custom"></label><div class="addf"><input class="field" id="cust" maxlength="80" autocomplete="off" data-ph="customPh"><button class="btn" data-i="use"></button></div></form></div></div></div>
+ <div class="rig" id="rig2"></div></div></div>
+ <div class="band"><p id="noT"></p><p id="swapH" class="soft" data-i="swap"></p><div class="teams" id="tms"></div><p id="leftT"></p></div></section>
+
+<section id="weapons" hidden><div class="band"><div class="bar" style="padding-inline:0;background:none"><span><span data-i="room"></span> <b class="code"></b></span><button class="btn inv" type="button" data-i="copyLink"></button><span class="rd"></span><span class="lk soft"></span><span class="grow me"></span></div><h1 data-i="weaponsH"></h1><p class="lead" style="margin-bottom:0;max-width:70ch"><span data-i="weaponsLead"></span> <span id="wHost" data-i="weaponsHost"></span></p><div id="types"></div>
+ <div id="sheetW" style="margin-top:30px"><h2 data-i="sheet"></h2><p class="soft" data-i="sheetHelp" style="margin:8px 0 14px;max-width:70ch"></p><div class="row"><label class="btn go" for="file" data-i="upload" tabindex="0" id="fileL"></label><input id="file" class="sr" type="file" accept=".xlsx" tabindex="-1"><a class="btn" href="/weapons.xlsx" download data-i="download"></a></div></div></div></section>
+</main>
+<footer data-i="legal"></footer>
+<p id="toast" role="status" hidden></p><div id="fx" aria-hidden="true"></div>
+<script src="/text.js"></script><script src="/app.js"></script>
+</body>
+</html>
